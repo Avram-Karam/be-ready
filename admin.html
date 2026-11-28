@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة الإدارة | كن مستعد</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Lalezar&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+<header class="a-top"><img src="images/logo.jpg" alt=""><h1>لوحة الإدارة</h1><button class="btn ghost" id="logout" hidden>خروج</button></header>
+
+<section id="loginBox" class="a-card narrow">
+  <h2>تسجيل الدخول</h2>
+  <form id="loginForm">
+    <input type="email" id="email" placeholder="البريد الإلكتروني" required autocomplete="username">
+    <input type="password" id="pass" placeholder="كلمة المرور" required autocomplete="current-password">
+    <button class="btn primary">دخول</button>
+  </form>
+  <p class="a-msg" id="loginMsg"></p>
+</section>
+
+<main id="panel" hidden>
+  <nav class="a-tabs">
+    <button class="on" data-tab="inbox">📥 الأسئلة الواردة <b id="newCount"></b></button>
+    <button data-tab="faq">📚 الأسئلة المنشورة</button>
+  </nav>
+
+  <section id="tab-inbox" class="a-tab">
+    <div id="inboxList"></div>
+  </section>
+
+  <section id="tab-faq" class="a-tab" hidden>
+    <div class="a-row">
+      <button class="btn primary" id="newFaq">+ سؤال جديد</button>
+      <button class="btn ghost" id="importDefaults">استيراد الأسئلة الـ ١٢ الحالية</button>
+    </div>
+    <div id="faqList"></div>
+  </section>
+</main>
+
+<div class="modal" id="editor">
+  <div class="m-box"><div class="a-form">
+    <button class="m-close" id="edClose" aria-label="إغلاق">✕</button>
+    <h2 id="edTitle">سؤال</h2>
+    <label>السؤال<input id="edQ" maxlength="400"></label>
+    <label>الأيقونة (إيموجي)<input id="edIcon" maxlength="4" value="💡"></label>
+    <label>الإجابة (كل فقرة في سطر منفصل)<textarea id="edA" rows="9"></textarea></label>
+    <label>الآية<input id="edV" placeholder="نص الآية"></label>
+    <label>مرجع الآية<input id="edR" placeholder="مثال: يو 6 : 54"></label>
+    <label>الترتيب<input id="edO" type="number" min="1"></label>
+    <button class="btn primary" id="edSave">حفظ ونشر</button>
+    <p class="a-msg" id="edMsg"></p>
+  </div></div>
+</div>
+
+<script type="module" src="admin.js"></script>
+</body>
+</html>
